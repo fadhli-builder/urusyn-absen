@@ -60,20 +60,17 @@
         </div>
       </div>
       <p class="label" id="labelHari">Hari ini</p>
-      <div class="alat navigasi-tanggal">
-        <button class="btn kecil o" id="hariSebelumnya" type="button" aria-label="Hari sebelumnya">&lsaquo;</button>
-        <div>
-          <label for="inputTanggal">Tanggal</label>
-          <input id="inputTanggal" type="date">
-        </div>
-        <button class="btn kecil o" id="hariBerikutnya" type="button" aria-label="Hari berikutnya">&rsaquo;</button>
-        <button class="btn kecil" id="hariIniBtn" type="button">Hari ini</button>
+      <div class="nav-tanggal" role="group" aria-label="Pilih tanggal">
+        <button class="nt-geser" id="hariSebelumnya" type="button" aria-label="Hari sebelumnya">&lsaquo;</button>
+        <input class="nt-input" id="inputTanggal" type="date" aria-label="Tanggal">
+        <button class="nt-geser" id="hariBerikutnya" type="button" aria-label="Hari berikutnya">&rsaquo;</button>
+        <button class="nt-hariini" id="hariIniBtn" type="button">Hari ini</button>
       </div>
       <p class="mu" id="tanggalDash"></p>
       <div class="err" id="pesanDash" role="alert"></div>
       <div class="kartu-grid" id="kartuRingkasan"></div>
       <h3>Sudah absen</h3>
-      <div class="tabel-scroll">
+      <div class="tabel-scroll tabel-kartu">
         <table class="tabel-absen">
           <thead><tr><th>Nama</th><th>Status</th><th>Absen masuk</th><th>Absen pulang</th></tr></thead>
           <tbody id="tabelHadir"></tbody>
