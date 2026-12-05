@@ -370,4 +370,132 @@ async function keluar() {
 
 document.querySelectorAll('.btn-keluar').forEach((b) => b.addEventListener('click', keluar));
 
+// ===== selfie =====
+// HP (layar sentuh): kamera bawaan lewat <input capture>, seperti sebelumnya.
+// Laptop/PC: kamera langsung lewat getUserMedia. Tidak ada pemilih file sama sekali,
+// jadi foto selalu diambil saat itu juga, bukan dipilih dari penyimpanan.
+let streamKamera = null;
+let timerJepret = null;
+let sesiKamera = 0;
+
+const layarSentuh = () => window.matchMedia('(pointer: coarse)').matches;
+
+function matikanKamera() {
+  sesiKamera += 1; // membatalkan pembukaan kamera yang masih menunggu izin
+  if (timerJepret) {
+    clearTimeout(timerJepret);
+    timerJepret = null;
+  }
+  if (streamKamera) {
+    streamKamera.getTracks().forEach((t) => t.stop()); // lampu kamera mati
+    streamKamera = null;
+  }
+  const v = $('videoKamera');
+  v.pause();
+  v.srcObject = null;
+}
+
+function tutupKamera() {
+  matikanKamera();
+  if ($('modalKamera').hasAttribute('open')) $('modalKamera').close();
+}
+
+function pesanGalatKamera(e) {
+  const nama = e && e.name;
+  if (nama === 'NotAllowedError' || nama === 'SecurityError') {
+    return 'Izin kamera ditolak. Izinkan akses kamera untuk situs ini (ikon gembok di sebelah alamat), lalu coba lagi.';
+  }
+  if (nama === 'NotFoundError' || nama === 'OverconstrainedError') {
+    return 'Kamera tidak ditemukan di perangkat ini. Hubungkan webcam, atau absen lewat HP.';
+  }
+  if (nama === 'NotReadableError') {
+    return 'Kamera sedang dipakai aplikasi lain. Tutup aplikasi itu lalu coba lagi.';
+  }
+  return 'Kamera tidak bisa dibuka (' + (nama || 'galat tidak dikenal') + '). Muat ulang halaman lalu coba lagi.';
+}
+
+async function bukaKamera() {
+  if (sibuk) return;
+  pesanAbsen('', false);
+
+  if (layarSentuh()) {
+    $('inputSelfie').click(); // HP: kamera bawaan
+    return;
+  }
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    pesanAbsen('Browser ini tidak bisa membuka kamera. Gunakan Chrome, Edge, atau Firefox versi terbaru, atau absen lewat HP.', false);
+    return;
+  }
+
+  const sesi = (sesiKamera += 1);
+  $('btnJepret').disabled = true;
+  $('infoKamera').textContent = 'Menyiapkan kamera...';
+  $('modalKamera').showModal();
+
+  let stream;
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 720 } },
+      audio: false,
+    });
+  } catch (e) {
+    if (sesi === sesiKamera) {
+      tutupKamera();
+      pesanAbsen(pesanGalatKamera(e), false);
+    }
+    return;
+  }
+  if (sesi !== sesiKamera) {
+    stream.getTracks().forEach((t) => t.stop()); // dibatalkan selagi menunggu izin
+    return;
+  }
+
+  streamKamera = stream;
+  const v = $('videoKamera');
+  v.srcObject = stream;
+  try {
+    await v.play();
+  } catch (e) {
+    // autoplay sudah diatur di atribut video
+  }
+  $('infoKamera').textContent = 'Hadapkan wajah ke kamera, lalu klik Ambil foto.';
+  // tunggu sebentar supaya kamera sempat menyesuaikan cahaya (frame pertama sering gelap)
+  timerJepret = setTimeout(() => {
+    if (streamKamera && v.videoWidth > 0) $('btnJepret').disabled = false;
+  }, 800);
+}
+
+async function jepret() {
+  const v = $('videoKamera');
+  if (!streamKamera || !v.videoWidth) return;
+  const skala = Math.min(1, 800 / Math.max(v.videoWidth, v.videoHeight));
+  const w = Math.max(1, Math.round(v.videoWidth * skala));
+  const h = Math.max(1, Math.round(v.videoHeight * skala));
+  const kanvas = $('pratinjau');
+  kanvas.width = w;
+  kanvas.height = h;
+  kanvas.getContext('2d').drawImage(v, 0, 0, w, h);
+  const blob = await new Promise((ok) => kanvas.toBlob(ok, 'image/jpeg', 0.7));
+  tutupKamera();
+  if (!blob) {
+    resetFoto();
+    $('infoFoto').textContent = 'Gagal mengambil foto. Coba lagi.';
+    aturTombol();
+    return;
+  }
+  fotoBlob = blob;
+  $('pratinjau').hidden = false;
+  $('infoFoto').textContent =
+    'Foto siap (' + Math.round(blob.size / 1024) + ' KB). Ketuk "Ambil selfie" lagi kalau ingin mengulang.';
+  aturTombol();
+}
+
+$('btnKamera').addEventListener('click', bukaKamera);
+$('btnJepret').addEventListener('click', jepret);
+$('btnBatalKamera').addEventListener('click', tutupKamera);
+$('modalKamera').addEventListener('close', matikanKamera); // juga menangkap tombol Esc
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) tutupKamera();
+});
+
 muat();

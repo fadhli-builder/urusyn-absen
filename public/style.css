@@ -197,3 +197,8 @@ body.kunci{overflow:hidden}
 }
 
 #pesanDash:empty{display:none}
+
+/* kamera langsung di laptop */
+.dialog-kamera{border:0;border-radius:16px;padding:16px;width:calc(100% - 24px);max-width:520px}
+.dialog-kamera::backdrop{background:#000a}
+.video-kamera{display:block;width:100%;max-height:60vh;margin:12px 0;border-radius:12px;background:#000;object-fit:cover;transform:scaleX(-1)}

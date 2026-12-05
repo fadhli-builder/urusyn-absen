@@ -38,7 +38,7 @@
     </div>
     <p class="mu" id="infoSelfie" hidden>Sekolah ini mewajibkan selfie. Ambil foto dulu sebelum absen.</p>
     <div id="blokSelfie" hidden>
-      <label class="btn o" for="inputSelfie">Ambil selfie</label>
+      <button class="btn o" id="btnKamera" type="button">Ambil selfie</button>
       <input id="inputSelfie" type="file" accept="image/*" capture="user" hidden>
       <canvas id="pratinjau" hidden></canvas>
       <p class="mu" id="infoFoto"></p>
@@ -49,6 +49,12 @@
     <button class="btn o btn-keluar" type="button">Ganti guru / Keluar</button>
   </section>
 </div>
+<dialog id="modalKamera" class="dialog-kamera">
+  <p class="mu" id="infoKamera">Menyiapkan kamera...</p>
+  <video id="videoKamera" class="video-kamera" autoplay playsinline muted></video>
+  <button class="btn" id="btnJepret" type="button" disabled>Ambil foto</button>
+  <button class="btn o" id="btnBatalKamera" type="button">Batal</button>
+</dialog>
 <script src="/s.js"></script>
 </body>
 </html>
