@@ -33,7 +33,7 @@ router.get('/:id', async (req, res) => {
 
   res.set({
     'Content-Type': jenis,
-    'Cache-Control': 'private, no-store',
+    'Cache-Control': 'private, no-cache',
     'X-Content-Type-Options': 'nosniff',
   });
   res.sendFile(penuh, (err) => {
