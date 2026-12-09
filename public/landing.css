@@ -195,3 +195,24 @@ ul,ol{list-style:none;margin:0;padding:0}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+
+/* ---------- patch: HP satu scroll lurus, tanpa goyang ---------- */
+html{overflow-x:hidden;-webkit-text-size-adjust:100%}
+body{overflow-x:clip;overscroll-behavior-x:none}
+.hero>*{min-width:0}
+.visual{max-width:100%}
+
+@media(max-width:960px){
+  .cincin.c1{width:min(300px,86vw);height:min(300px,86vw)}
+  .cincin.c2{width:min(440px,100vw);height:min(440px,100vw)}
+  .dash{align-self:flex-end;width:calc(100% - 28px);max-width:300px;margin:-56px 0 0 0}
+}
+@media(max-width:560px){
+  .dash{margin-left:0}
+  .hp{width:min(290px,100%)}
+}
+
+/* di layar sentuh, matikan efek hover yang menggeser elemen */
+@media(hover:none){
+  .sel:hover,.tombol:hover,.tombol-garis:hover{transform:none}
+}
