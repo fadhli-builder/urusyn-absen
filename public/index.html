@@ -4,23 +4,208 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Urusyn Absen - Absensi guru lewat HP</title>
-<link rel="stylesheet" href="/style.css">
+<meta name="description" content="Absensi guru berbasis lokasi. Guru cukup buka link dari HP, admin sekolah melihat rekap dan gaji kapan saja.">
+<meta name="theme-color" content="#f4f1e8">
+<link rel="stylesheet" href="/landing.css">
 </head>
 <body>
-<div class="bar"><b>Urusyn Absen</b><a class="btn kecil" href="/login">Login</a></div>
-<section class="hero">
-  <h1>Absensi guru yang jujur, tanpa ribet.</h1>
-  <p>Guru cukup buka link dari HP, absen masuk dan pulang tercatat otomatis. Admin sekolah melihat rekap kapan saja.</p>
-  <a class="btn kecil" href="/login">Login admin sekolah</a>
-</section>
-<section class="grid">
-  <div class="kartu"><h3>Absen masuk dan pulang</h3><p>Satu tombol di HP guru. Jam tercatat oleh server, bukan jam HP.</p></div>
-  <div class="kartu"><h3>Verifikasi lokasi</h3><p>Absen hanya sah jika guru berada dalam radius sekolah.</p></div>
-  <div class="kartu"><h3>Selfie opsional</h3><p>Sekolah bebas memilih: dengan foto atau cukup lokasi saja.</p></div>
-  <div class="kartu"><h3>Rekap dan unduh CSV</h3><p>Lihat kehadiran per bulan dan unduh untuk laporan.</p></div>
-  <div class="kartu"><h3>Data tiap sekolah terpisah</h3><p>Setiap sekolah hanya bisa melihat data sekolahnya sendiri.</p></div>
-  <div class="kartu"><h3>Tanpa instal aplikasi</h3><p>Cukup buka link di browser HP. PIN guru dibuat oleh admin.</p></div>
-</section>
-<div class="foot mu"><a href="/syarat">Syarat dan Ketentuan</a><a href="/privasi">Kebijakan Privasi</a></div>
+
+<header class="nav">
+  <div class="wadah nav-isi">
+    <a class="logo" href="/" aria-label="Urusyn Absen, beranda">
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="9" fill="#17493a"/>
+        <circle cx="16" cy="16" r="9" fill="none" stroke="#f4f1e8" stroke-width="2" opacity=".5"/>
+        <circle cx="16" cy="16" r="3.5" fill="#f4f1e8"/>
+      </svg>
+      <span>Urusyn Absen</span>
+    </a>
+    <nav class="nav-tautan" aria-label="Navigasi halaman">
+      <a href="#cara-kerja">Cara kerja</a>
+      <a href="#fitur">Fitur</a>
+      <a href="#keamanan">Keamanan</a>
+    </nav>
+    <a class="tombol tombol-kecil" href="/login">Login</a>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero wadah">
+    <div class="hero-teks">
+      <p class="label"><span class="titik-hidup" aria-hidden="true"></span>Absensi guru berbasis lokasi</p>
+      <h1>Kehadiran guru, tercatat <em>apa adanya.</em></h1>
+      <p class="pengantar">Guru cukup membuka satu link dari HP. Masuk dan pulang tercatat otomatis oleh server, lengkap dengan lokasi. Admin sekolah melihat rekap dan gaji kapan saja.</p>
+      <div class="aksi">
+        <a class="tombol" href="/login">Login admin sekolah</a>
+        <a class="tautan-panah" href="#cara-kerja">Lihat cara kerja <span aria-hidden="true">&darr;</span></a>
+      </div>
+      <ul class="fakta">
+        <li><b>Tanpa instal</b><span>Cukup browser di HP</span></li>
+        <li><b>Jam dari server</b><span>Bukan jam HP</span></li>
+        <li><b>Data terpisah</b><span>Satu sekolah, satu ruang</span></li>
+      </ul>
+    </div>
+
+    <div class="visual">
+      <div class="cincin c1" aria-hidden="true"></div>
+      <div class="cincin c2" aria-hidden="true"></div>
+      <div class="cincin c3" aria-hidden="true"></div>
+
+      <div class="hp" role="img" aria-label="Contoh tampilan absen di HP guru">
+        <div class="hp-takik"></div>
+        <div class="hp-isi">
+          <p class="hp-sekolah">SMP Contoh Harapan</p>
+          <p class="hp-halo">Halo, Bu Sari</p>
+          <p class="hp-tgl">Rabu, 9 Desember 2026</p>
+          <div class="hp-status">
+            <div><span>Masuk</span><b>06.52 WIB <i class="lencana hadir">Hadir</i></b></div>
+            <div><span>Pulang</span><b class="redup">Belum absen</b></div>
+          </div>
+          <div class="hp-lokasi"><span class="titik-hidup" aria-hidden="true"></span>Dalam radius sekolah &middot; 24 m</div>
+          <div class="hp-tombol">Absen pulang</div>
+        </div>
+      </div>
+
+      <div class="dash" aria-hidden="true">
+        <div class="dash-kepala"><b>Hari ini</b><span>9 Des</span></div>
+        <div class="dash-stat">
+          <div><b>18</b><span>Guru</span></div>
+          <div><b>16</b><span>Sudah absen</span></div>
+          <div><b class="amber">2</b><span>Telat</span></div>
+        </div>
+        <ul class="dash-baris">
+          <li><span class="av">S</span><span class="nm">Sari Wulandari</span><i class="lencana hadir">Hadir</i></li>
+          <li><span class="av">B</span><span class="nm">Budi Santoso</span><i class="lencana hadir">Hadir</i></li>
+          <li><span class="av">D</span><span class="nm">Dewi Anggraini</span><i class="lencana telat">Telat</i></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARA KERJA -->
+  <section class="bagian wadah" id="cara-kerja">
+    <div class="judul-bagian">
+      <p class="label">Cara kerja</p>
+      <h2>Tiga langkah, tanpa pelatihan panjang.</h2>
+    </div>
+    <ol class="langkah">
+      <li>
+        <span class="angka" aria-hidden="true">01</span>
+        <h3>Admin mengatur sekolah</h3>
+        <p>Tentukan titik lokasi, radius, jam masuk, dan toleransi telat. Selfie bisa dinyalakan atau dimatikan sesuai kebijakan sekolah.</p>
+      </li>
+      <li>
+        <span class="angka" aria-hidden="true">02</span>
+        <h3>Bagikan satu link</h3>
+        <p>Kirim lewat WhatsApp. Guru membuka link, memilih namanya, lalu memasukkan PIN 6 digit yang dibuat admin.</p>
+      </li>
+      <li>
+        <span class="angka" aria-hidden="true">03</span>
+        <h3>Guru absen, rekap jadi sendiri</h3>
+        <p>Satu tombol di HP. Rekap harian, bulanan, dan perhitungan gaji tersusun otomatis dari data kehadiran.</p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- FITUR -->
+  <section class="bagian wadah" id="fitur">
+    <div class="judul-bagian">
+      <p class="label">Fitur</p>
+      <h2>Yang dibutuhkan sekolah, tidak lebih.</h2>
+    </div>
+
+    <div class="bento">
+      <article class="sel s7">
+        <h3>Verifikasi lokasi</h3>
+        <p>Absen hanya sah kalau guru berada di dalam radius sekolah. Jarak dihitung dan dicatat di setiap absen.</p>
+        <svg class="gb-radius" viewBox="0 0 360 190" role="img" aria-label="Ilustrasi guru berada di dalam radius sekolah">
+          <circle class="r-area" cx="130" cy="95" r="82"/>
+          <circle class="r-denyut" cx="130" cy="95" r="14"/>
+          <circle class="r-sekolah" cx="130" cy="95" r="6"/>
+          <line class="r-garis" x1="130" y1="95" x2="182" y2="62"/>
+          <circle class="r-guru" cx="182" cy="62" r="6"/>
+          <text class="r-teks" x="196" y="58">24 m dari sekolah</text>
+          <text class="r-teks r-redup" x="130" y="187" text-anchor="middle">radius 100 m</text>
+        </svg>
+      </article>
+
+      <article class="sel s5">
+        <h3>Rekap dan unduh CSV</h3>
+        <p>Lihat kehadiran sebulan penuh dalam satu tabel, lalu unduh untuk laporan.</p>
+        <div class="mat" aria-hidden="true">
+          <div class="mat-baris"><span class="mat-nama">Sari</span><span class="h">H</span><span class="h">H</span><span class="h">H</span><span class="t">T</span><span class="h">H</span><span class="h">H</span><span class="h">H</span><span class="h">H</span><span class="k">&middot;</span><span class="h">H</span></div>
+          <div class="mat-baris"><span class="mat-nama">Budi</span><span class="h">H</span><span class="h">H</span><span class="h">H</span><span class="h">H</span><span class="h">H</span><span class="t">T</span><span class="h">H</span><span class="h">H</span><span class="h">H</span><span class="h">H</span></div>
+          <div class="mat-baris"><span class="mat-nama">Dewi</span><span class="h">H</span><span class="t">T</span><span class="h">H</span><span class="h">H</span><span class="h">H</span><span class="h">H</span><span class="h">H</span><span class="k">&middot;</span><span class="h">H</span><span class="h">H</span></div>
+          <div class="mat-baris"><span class="mat-nama">Rudi</span><span class="h">H</span><span class="h">H</span><span class="h">H</span><span class="h">H</span><span class="h">H</span><span class="h">H</span><span class="h">H</span><span class="h">H</span><span class="t">T</span><span class="h">H</span></div>
+          <p class="mat-ket">H hadir &middot; T telat</p>
+        </div>
+      </article>
+
+      <article class="sel s4">
+        <h3>Gaji dihitung otomatis</h3>
+        <p>Hari hadir dikali pertemuan per hari dikali tarif. Tidak perlu hitung manual tiap akhir bulan.</p>
+        <div class="rumus" aria-hidden="true">
+          <span>16 hari</span><i>&times;</i><span>4 pertemuan</span><i>&times;</i><span>Rp 45.000</span>
+        </div>
+        <p class="rumus-hasil" aria-hidden="true">Rp 2.880.000</p>
+      </article>
+
+      <article class="sel s4">
+        <h3>Selfie opsional</h3>
+        <p>Sekolah bebas memilih: dengan foto atau cukup lokasi saja. Foto diambil langsung dari kamera, bukan dipilih dari galeri.</p>
+        <div class="bidik" aria-hidden="true">
+          <span class="sudut a"></span><span class="sudut b"></span><span class="sudut c"></span><span class="sudut d"></span>
+          <svg viewBox="0 0 64 64" width="64" height="64"><circle cx="32" cy="24" r="11" fill="currentColor"/><path d="M10 58c2-13 11-20 22-20s20 7 22 20z" fill="currentColor"/></svg>
+        </div>
+      </article>
+
+      <article class="sel s4">
+        <h3>Jam dari server</h3>
+        <p>Waktu absen dicatat oleh server dalam WIB. Mengubah jam di HP tidak berpengaruh.</p>
+        <p class="jam" aria-hidden="true">06.52<small>WIB</small></p>
+      </article>
+    </div>
+  </section>
+
+  <!-- KEAMANAN -->
+  <section class="gelap" id="keamanan">
+    <div class="wadah gelap-isi">
+      <div class="gelap-judul">
+        <p class="label label-terang">Keamanan dan privasi</p>
+        <h2>Data guru adalah data pribadi. Kami memperlakukannya begitu.</h2>
+        <a class="tautan-terang" href="/privasi">Baca kebijakan privasi <span aria-hidden="true">&rarr;</span></a>
+      </div>
+      <ul class="daftar-aman">
+        <li><b>Data tiap sekolah terpisah</b><span>Admin hanya bisa melihat data sekolahnya sendiri.</span></li>
+        <li><b>Password dan PIN di-hash</b><span>Tidak disimpan dalam bentuk yang bisa dibaca.</span></li>
+        <li><b>Akses lewat HTTPS</b><span>Koneksi antara HP dan server dilindungi.</span></li>
+        <li><b>Persetujuan sebelum absen</b><span>Guru membaca dan menyetujui penggunaan datanya lebih dulu.</span></li>
+        <li><b>Foto dihapus otomatis</b><span>Selfie dihapus setelah 90 hari.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="bagian wadah cta">
+    <h2>Mau dicoba di sekolah Anda?</h2>
+    <p>Layanan ini masih dalam masa pilot. Hubungi kami, akun sekolah akan dibuatkan dan Anda bisa langsung mulai.</p>
+    <div class="aksi aksi-tengah">
+      <a class="tombol" href="https://wa.me/6288807761302" target="_blank" rel="noopener noreferrer">Hubungi lewat WhatsApp</a>
+      <a class="tombol tombol-garis" href="/login">Login admin sekolah</a>
+    </div>
+  </section>
+</main>
+
+<footer class="kaki">
+  <div class="wadah kaki-isi">
+    <span>&copy; 2026 Urusyn Absen</span>
+    <nav aria-label="Tautan hukum">
+      <a href="/syarat">Syarat dan Ketentuan</a>
+      <a href="/privasi">Kebijakan Privasi</a>
+    </nav>
+  </div>
+</footer>
+
 </body>
 </html>
