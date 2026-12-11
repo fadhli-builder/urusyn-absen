@@ -35,9 +35,22 @@ form.addEventListener('submit', async (e) => {
     else if (res.status === 400) tampil('Isi ID Sekolah dan password dulu.', false);
     else tampil('Terjadi masalah di server. Coba lagi sebentar lagi.', false);
   } catch (err) {
-    tampil('Tidak bisa terhubung. Periksa koneksi internet lu.', false);
+    tampil('Tidak bisa terhubung. Periksa koneksi internet Anda.', false);
   }
 
   tombol.disabled = false;
   tombol.textContent = 'Masuk';
+});
+
+// tombol mata: tampilkan atau sembunyikan password
+const mata = document.getElementById('mata');
+const inputPw = document.getElementById('password');
+mata.addEventListener('click', () => {
+  const tampilkan = inputPw.type === 'password';
+  inputPw.type = tampilkan ? 'text' : 'password';
+  mata.setAttribute('aria-pressed', String(tampilkan));
+  mata.setAttribute('aria-label', tampilkan ? 'Sembunyikan password' : 'Tampilkan password');
+  document.getElementById('ikMata').hidden = tampilkan;
+  document.getElementById('ikMataCoret').hidden = !tampilkan;
+  inputPw.focus();
 });
