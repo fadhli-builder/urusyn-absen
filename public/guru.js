@@ -31,13 +31,15 @@ async function muatGuru() {
   }
   const daftar = await res.json();
   if (daftar.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="3" class="mu">Belum ada guru. Tambahkan lewat form di atas.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="3" class="mu">Belum ada guru. Tambahkan lewat form "Tambah guru".</td></tr>';
     return;
   }
   tbody.innerHTML = daftar
     .map(
       (g) =>
-        '<tr><td>' + esc(g.nama) + '</td><td>' + (g.aktif ? 'Aktif' : 'Nonaktif') + '</td><td>' +
+        '<tr><td>' + esc(g.nama) + '</td><td>' +
+        '<span class="lencana ' + (g.aktif ? 'hadir">Aktif' : 'telat">Nonaktif') + '</span>' +
+        '</td><td>' +
         '<button class="btn kecil o" type="button" data-aksi="pin" data-id="' + esc(g.id) + '">Ubah PIN</button>' +
         '<button class="btn kecil o" type="button" data-aksi="toggle" data-id="' + esc(g.id) +
         '" data-aktif="' + g.aktif + '">' + (g.aktif ? 'Nonaktifkan' : 'Aktifkan') + '</button>' +

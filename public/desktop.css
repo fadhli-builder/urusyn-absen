@@ -1,0 +1,144 @@
+/* desktop.css: hanya dimuat di layar >= 801px (lihat atribut media di app.html) */
+:root{
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --bayang:0 1px 2px rgba(20,32,26,.05),0 10px 26px -14px rgba(20,32,26,.16);
+  --bg:#f3f0e7;
+  --kepala:#faf8f2;
+}
+body{background:var(--bg)}
+
+/* ---------- rangka ---------- */
+.shell{align-items:flex-start}
+.side{position:sticky;top:0;height:100vh;width:248px;padding:24px 16px 20px;background:linear-gradient(180deg,#15463a 0%,#0f352a 100%);overflow-y:auto}
+.side-atas{padding:4px 8px 22px;margin-bottom:12px;border-bottom:1px solid rgba(255,255,255,.1)}
+.merek b{display:flex;align-items:center;gap:10px;padding:0;font-family:var(--serif);font-size:21px;font-weight:600;letter-spacing:-.01em;color:#fff}
+.merek .logo-ik{width:30px;height:30px;flex-shrink:0}
+.side .merek .mu{padding:8px 0 0;margin:0;font-size:13px;color:#9fc4b5}
+.panel-menu{padding:0}
+#menu{display:flex;flex-direction:column;gap:3px}
+.side a{display:flex;align-items:center;gap:12px;margin:0;padding:11px 12px;border-radius:10px;font-size:15.5px;color:#c5dbd1;transition:background .15s,color .15s}
+.side a .ik{width:19px;height:19px;flex-shrink:0;opacity:.8}
+.side a:hover{background:rgba(255,255,255,.07);color:#fff}
+.side a.on{background:rgba(255,255,255,.13);color:#fff;font-weight:600;box-shadow:inset 3px 0 0 #8fd0b0}
+.side a.on .ik{opacity:1}
+.side a:focus:not(:focus-visible){outline:none}
+.side a:focus-visible,.keluar:focus-visible{outline:2px solid #8fd0b0;outline-offset:-2px}
+.keluar{margin-top:auto;padding:11px;border:1px solid rgba(255,255,255,.22);border-radius:10px;color:#e3efe9;font-size:15px;transition:background .15s}
+.keluar:hover{background:rgba(255,255,255,.08)}
+
+.main{max-width:1520px;margin-left:auto;margin-right:auto;min-height:100vh;padding:36px 48px 56px}
+.main h2{font-family:var(--serif);font-size:34px;font-weight:500;letter-spacing:-.02em;margin-bottom:6px}
+.main h3{font-size:17px}
+.banner{border-radius:14px}
+#tab-ganti{max-width:520px;margin:6vh auto 0}
+
+/* ---------- komponen umum ---------- */
+.panel{max-width:none;padding:28px;border-radius:18px;box-shadow:var(--bayang)}
+input,select{padding:12px 14px;font-size:16px}
+.btn{border-radius:10px}
+.tabel-scroll{background:#fff;border:1px solid var(--bd);border-radius:18px;box-shadow:var(--bayang)}
+.tabel-scroll table{border:0;border-radius:0}
+.tabel-scroll th{padding:14px 18px;background:var(--kepala);font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mu)}
+.tabel-scroll td{padding:14px 18px}
+.tabel-scroll tbody tr:last-child td{border-bottom:0}
+.tabel-absen tbody tr:hover td,#tabelGuru tr:hover td,.tabel-gaji tbody tr:hover td{background:#fbfaf6}
+dialog{border-radius:18px;box-shadow:0 30px 60px -20px rgba(0,0,0,.4)}
+#modalFoto{max-width:560px}
+.catatan{max-width:760px;margin-top:22px}
+
+/* ---------- beranda ---------- */
+#tab-dashboard .label,#tab-gaji .label{margin:0 0 6px}
+.dash-atas{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:stretch;margin-top:20px}
+.blok-link,.blok-tanggal{background:#fff;border:1px solid var(--bd);border-radius:18px;padding:24px;box-shadow:var(--bayang)}
+.blok-link .kartu-link{max-width:none;margin-top:14px;padding:0;background:transparent;border:0;border-radius:0}
+.blok-link .kartu-link h3{font-size:16px;color:var(--mu);font-weight:600}
+.kotak-link{background:var(--bg);margin:8px 0 14px}
+.blok-tanggal .nav-tanggal{max-width:none;margin:12px 0 0}
+#tanggalDash{margin-top:16px;font-family:var(--serif);font-size:24px;line-height:1.25;color:var(--tx)}
+
+.kartu-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:24px 0 28px}
+.kartu-grid .stat{padding:20px 22px;border-radius:16px;box-shadow:var(--bayang)}
+.kartu-grid .stat b{font-family:var(--serif);font-size:40px;font-weight:500;line-height:1.1;margin-bottom:2px}
+.kartu-grid .stat span{font-size:14px}
+.kartu-grid .stat:nth-child(2) b{color:var(--ok)}
+.kartu-grid .stat:nth-child(3) b{color:#b9791f}
+
+.dash-bawah{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;align-items:start}
+.kolom-tabel h3,.kolom-belum h3{margin:0 0 12px;font-size:18px}
+.kolom-belum{position:sticky;top:24px;background:#fff;border:1px solid var(--bd);border-radius:18px;padding:22px;box-shadow:var(--bayang)}
+.kolom-belum .jarak-atas{margin-top:0}
+.tabel-absen td{vertical-align:middle}
+
+/* ---------- guru ---------- */
+.dua-kolom{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start;margin-top:20px}
+.dua-kolom .utama{grid-column:1;grid-row:1}
+.dua-kolom .samping{grid-column:2;grid-row:1;position:sticky;top:24px;background:#fff;border:1px solid var(--bd);border-radius:18px;padding:24px;box-shadow:var(--bayang)}
+.samping h3{font-family:var(--serif);font-size:21px;font-weight:500;margin-bottom:0}
+.samping .baris{flex-direction:column;align-items:stretch;gap:0;margin:0}
+.samping .baris .isi,.samping .isi-pin{width:100%}
+.samping .baris label{margin:16px 0 6px}
+.samping .baris .btn{width:100%;margin-top:20px}
+.samping .mu{margin-top:16px;font-size:14px}
+#tab-guru th:last-child{text-align:right}
+#tabelGuru td:last-child{text-align:right;white-space:nowrap}
+
+/* ---------- rekap ---------- */
+#tab-rekap .alat,#tab-gaji .alat{background:#fff;border:1px solid var(--bd);border-radius:16px;padding:18px 20px;box-shadow:var(--bayang);margin:20px 0 14px;gap:12px}
+#tab-rekap .alat input,#tab-gaji .alat input{width:210px}
+.alat .btn{padding:12px 22px}
+#btnCsv{margin-left:auto}
+.matriks th,.matriks td{padding:9px 6px;min-width:34px;font-size:14px}
+.matriks th:first-child,.matriks td:first-child{min-width:200px;padding-left:18px;font-size:15px}
+.matriks th:first-child{background:var(--kepala)}
+.matriks td.H{background:#e8f3ec}
+.matriks td.T{background:#fbecd2}
+.matriks th:nth-last-child(-n+2),.matriks td:nth-last-child(-n+2){background:var(--kepala);font-weight:700;color:var(--tx);min-width:44px}
+
+/* ---------- gaji ---------- */
+#periodeGaji{margin:0}
+.gaji-atas{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:20px;align-items:stretch;margin-bottom:22px}
+.gaji-atas .gaji-alat .alat{margin-top:20px}
+.total-gaji{max-width:none;margin:20px 0 14px;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:22px 26px;border:0;border-radius:18px;background:linear-gradient(135deg,#17493a,#0f352a);box-shadow:var(--bayang)}
+.total-gaji span{font-size:14px;color:#a9c9bb}
+.total-gaji b{font-family:var(--serif);font-size:40px;font-weight:500;color:#fff}
+.tabel-gaji tfoot td{padding:16px 18px;background:var(--kepala);font-size:16px}
+.in-gaji{width:130px}
+
+/* ---------- pengaturan ---------- */
+.grid-pengaturan{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:start;margin-top:20px}
+.grid-pengaturan .panel+.panel{margin-top:0}
+#formPengaturan{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px;row-gap:8px}
+.grup{min-width:0}
+.grup h3,#formGantiPw h3{font-family:var(--serif);font-size:21px;font-weight:500;margin-bottom:2px}
+.grup .mu{margin:0 0 4px}
+.pasang{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#pakaiLokasi{display:inline-flex;width:auto;margin-top:18px;padding:11px 20px}
+#infoLokasi{margin-top:10px;font-size:14px}
+.cek-baris{display:flex;align-items:center;gap:12px;margin-top:24px;padding:14px 16px;background:var(--kepala);border:1px solid var(--bd);border-radius:12px;font-weight:600}
+.cek-baris input{margin:0;flex-shrink:0}
+.aksi-form{grid-column:1 / -1;display:flex;align-items:center;gap:16px;margin-top:8px;padding-top:22px;border-top:1px solid var(--bd)}
+.aksi-form .btn{width:auto;margin:0;padding:13px 30px}
+.aksi-form .err{margin:0;min-height:0}
+
+/* ---------- layar menengah ---------- */
+@media(min-width:1200px){
+  .grid-pengaturan{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+}
+@media(max-width:1180px){
+  .dash-bawah{grid-template-columns:minmax(0,1fr)}
+  .kolom-belum{position:static}
+}
+@media(max-width:1060px){
+  .dash-atas,.gaji-atas{grid-template-columns:minmax(0,1fr)}
+  .gaji-atas .total-gaji{margin-top:0}
+  .dua-kolom{grid-template-columns:minmax(0,1fr)}
+  .dua-kolom .utama,.dua-kolom .samping{grid-column:1;grid-row:auto}
+  .dua-kolom .samping{position:static;max-width:520px}
+}
+@media(max-width:1000px){
+  .main{padding:30px 28px 48px}
+  .kartu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:900px){
+  #formPengaturan{grid-template-columns:minmax(0,1fr)}
+}
