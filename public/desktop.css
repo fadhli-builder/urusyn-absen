@@ -142,3 +142,4 @@ dialog{border-radius:18px;box-shadow:0 30px 60px -20px rgba(0,0,0,.4)}
 @media(max-width:900px){
   #formPengaturan{grid-template-columns:minmax(0,1fr)}
 }
+.merek .logo-ik{border-radius:9px;box-shadow:0 0 0 1.5px rgba(255,255,255,.25)}
