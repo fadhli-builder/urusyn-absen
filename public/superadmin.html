@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Superadmin - Urusyn Absen</title>
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<link rel="stylesheet" href="/superadmin.css">
+</head>
+<body>
+<header class="atas">
+  <div class="isi">
+    <b>Urusyn Absen · Superadmin</b>
+    <button id="keluar" class="tautan" type="button" hidden>Keluar</button>
+  </div>
+</header>
+
+<main class="isi">
+  <section id="bagian-login" class="panel sempit" hidden>
+    <h2>Masuk superadmin</h2>
+    <form id="form-login" autocomplete="off">
+      <label for="lu">Username</label>
+      <input id="lu" required maxlength="100" autocapitalize="none" spellcheck="false">
+      <label for="lp">Password</label>
+      <input id="lp" type="password" required maxlength="200" autocomplete="current-password">
+      <button class="tombol" id="tombol-login" type="submit">Masuk</button>
+      <p class="galat" id="galat-login" role="alert"></p>
+    </form>
+  </section>
+
+  <section id="bagian-dashboard" hidden>
+    <div id="notif" class="notif" role="status" hidden></div>
+    <div class="ringkas" id="ringkas"></div>
+    <div class="panel" id="kotak-sandi" hidden></div>
+
+    <div class="panel">
+      <h2>Tambah sekolah baru</h2>
+      <p class="mu">Buat akun admin untuk sekolah. Setelah dibuat, kirim ID Sekolah dan password ke pihak sekolah.</p>
+      <form id="form-sekolah" autocomplete="off">
+        <div class="grid">
+          <div>
+            <label for="f-nama">Nama sekolah</label>
+            <input id="f-nama" required maxlength="100" placeholder="TK Sabila">
+          </div>
+          <div>
+            <label for="f-slug">ID sekolah (untuk login)</label>
+            <input id="f-slug" required maxlength="40" placeholder="tk-sabila" autocapitalize="none" spellcheck="false">
+            <p class="bantu">Huruf kecil, angka, dan tanda minus.</p>
+          </div>
+          <div>
+            <label for="f-wa">WhatsApp sekolah</label>
+            <input id="f-wa" inputmode="tel" placeholder="08123456789">
+          </div>
+          <div>
+            <label for="f-batas">Batas jumlah guru</label>
+            <input id="f-batas" type="number" min="1" max="1000" placeholder="Kosong = tanpa batas">
+          </div>
+          <div>
+            <label for="f-bulan">Durasi awal</label>
+            <select id="f-bulan">
+              <option value="1">1 bulan (gratis)</option>
+              <option value="3">3 bulan</option>
+              <option value="6">6 bulan</option>
+              <option value="12">12 bulan</option>
+            </select>
+          </div>
+          <div>
+            <label for="f-sandi">Password sementara</label>
+            <input id="f-sandi" maxlength="100" placeholder="Kosong = dibuatkan otomatis" autocomplete="off">
+            <p class="bantu">Minimal 8 karakter. Admin sekolah wajib menggantinya saat login pertama.</p>
+          </div>
+        </div>
+        <button class="tombol" id="tombol-tambah" type="submit">Buat sekolah</button>
+        <p class="galat" id="galat-tambah" role="alert"></p>
+      </form>
+    </div>
+
+    <div class="judul-daftar">
+      <h2 id="judul-daftar">Sekolah terdaftar</h2>
+      <input id="cari" type="search" placeholder="Cari nama atau ID..." aria-label="Cari sekolah">
+    </div>
+    <div id="daftar"></div>
+  </section>
+</main>
+<script src="/superadmin.js"></script>
+</body>
+</html>

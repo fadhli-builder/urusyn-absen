@@ -8,6 +8,7 @@ const { ambilGuru } = require('./db/guru');
 const { requireAdmin, requireGuru, wajibSudahGantiPassword } = require('./middleware/auth');
 const { limiterAbsen } = require('./middleware/rateLimit');
 const authRoutes = require('./routes/auth');
+const superadminRoutes = require('./routes/superadmin');
 const gantiPasswordRoutes = require('./routes/gantiPassword');
 const pengaturanRoutes = require('./routes/pengaturan');
 const guruRoutes = require('./routes/guru');
@@ -73,6 +74,7 @@ app.get('/health', async (req, res) => {
   }
 });
 
+app.use('/api/superadmin', superadminRoutes);
 app.use('/api', authRoutes);
 app.use('/api', guruAuthRoutes);
 app.use('/api/persetujuan', requireGuru, persetujuanRoutes);
